@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import { Stack } from "expo-router";
 import { SQLiteProvider } from "expo-sqlite";
 import { useEffect } from "react";
+import { StatusBar } from "react-native";
 import { db } from "../database/client";
 
 // TODO: テストデータ作成用なので不要になったら削除
@@ -62,6 +63,7 @@ export default function RootLayout() {
   return (
     // アプリ全体を SQLiteProvider で囲むことで DB を安定して使えるようにする
     <SQLiteProvider databaseName="fitness_app.db">
+      <StatusBar backgroundColor="#000000" barStyle="light-content" />
       <Stack
         screenOptions={{
           // ヘッダー（タイトルバー）の背景色
